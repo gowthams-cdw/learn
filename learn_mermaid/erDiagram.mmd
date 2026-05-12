@@ -1,0 +1,29 @@
+erDiagram
+    USER {
+        int user_id PK
+        string name
+        string email
+    }
+
+    PRODUCT {
+        int product_id PK
+        string name
+        float price
+    }
+
+    ORDER {
+        int order_id PK
+        int user_id FK
+        date created_at
+    }
+
+    ORDER_ITEM {
+        int order_item_id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+    }
+
+    USER ||--o{ ORDER : places
+    ORDER ||--o{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : included_in

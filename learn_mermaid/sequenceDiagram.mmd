@@ -1,0 +1,5 @@
+sequenceDiagram
+    User->>Server: Login request
+    Server->>DB: Validate user
+    DB-->>Server: OK
+    Server-->>User: Token
